@@ -1,0 +1,1 @@
+Run `cd app/harper_engine && npm install && npm run build` to generate the bundled offline Harper WebAssembly engine here.

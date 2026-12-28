@@ -1,0 +1,15 @@
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+coverage/
+.env
+server/node_modules/
+server/dist/
+server/.env
+*.jks
+*.keystore
+key.properties
+.DS_Store
+

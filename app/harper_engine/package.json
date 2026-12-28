@@ -1,0 +1,8 @@
+{
+  "name": "daire-harper-engine",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "vite build" },
+  "dependencies": { "harper.js": "2.4.0" },
+  "devDependencies": { "vite": "^6.0.0" }
+}
