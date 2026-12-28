@@ -211,7 +211,7 @@ class _EditorScreenState extends State<EditorScreen> {
               undoText = contentController.text;
               contentController.text = result;
               await _save();
-            } }, icon: const Icon(Icons.spellcheck)), if (undoText != null) IconButton(onPressed: () { contentController.text = undoText!; undoText = null; setState(() {}); }, icon: const Icon(Icons.undo)), IconButton(onPressed: () async { await _save(); if (mounted) Navigator.pop(context); }, icon: const Icon(Icons.check))]),
+            } }, icon: const Icon(Icons.spellcheck)), if (undoText != null) IconButton(onPressed: () { contentController.text = undoText!; undoText = null; setState(() {}); }, icon: const Icon(Icons.undo)), IconButton(onPressed: () async { await _save(); if (!context.mounted) return; Navigator.pop(context); }, icon: const Icon(Icons.check))]),
         body: Column(children: [
           Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 4), child: TextField(controller: titleController, style: Theme.of(context).textTheme.titleLarge, decoration: const InputDecoration(hintText: 'Entry title', border: InputBorder.none))),
           Expanded(child: TextField(controller: contentController, expands: true, maxLines: null, textAlignVertical: TextAlignVertical.top, keyboardType: TextInputType.multiline, decoration: const InputDecoration(hintText: 'Begin your English writing...', border: InputBorder.none, contentPadding: EdgeInsets.all(16)))),
