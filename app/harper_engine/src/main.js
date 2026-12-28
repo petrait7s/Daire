@@ -1,5 +1,5 @@
 import { binaryInlined } from 'harper.js/binaryInlined';
-import { Dialect, WorkerLinter } from 'harper.js';
+import { Dialect, LocalLinter } from 'harper.js';
 
 const status = document.getElementById('status');
 let linter;
@@ -11,7 +11,7 @@ function send(payload) {
 
 async function initialize() {
   try {
-    linter = new WorkerLinter({ binary: binaryInlined, dialect: Dialect.American });
+    linter = new LocalLinter({ binary: binaryInlined, dialect: Dialect.American });
     await linter.setup();
     status.textContent = 'Harper is ready';
     send({ type: 'ready' });
