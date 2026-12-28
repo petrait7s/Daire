@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -85,8 +86,11 @@ class _LockScreenState extends State<LockScreen> {
   String? error;
 
   Future<void> unlock() async {
-    if (await widget.security.verifyPin(controller.text)) widget.onUnlocked();
-    else if (mounted) setState(() => error = 'Incorrect PIN.');
+    if (await widget.security.verifyPin(controller.text)) {
+      widget.onUnlocked();
+    } else if (mounted) {
+      setState(() => error = 'Incorrect PIN.');
+    }
   }
 
   @override
@@ -202,7 +206,12 @@ class _EditorScreenState extends State<EditorScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Write'), actions: [IconButton(tooltip: 'Check grammar offline', onPressed: () async { final result = await Navigator.push<String>(context, MaterialPageRoute(builder: (_) => HarperCheckScreen(initialText: contentController.text))); if (result != null && mounted) { undoText = contentController.text; contentController.text = result; await _save(); } }, icon: const Icon(Icons.spellcheck)), if (undoText != null) IconButton(onPressed: () { contentController.text = undoText!; undoText = null; setState(() {}); }, icon: const Icon(Icons.undo)), IconButton(onPressed: () async { await _save(); if (mounted) Navigator.pop(context); }, icon: const Icon(Icons.check))]),
+        appBar: AppBar(title: const Text('Write'), actions: [IconButton(tooltip: 'Check grammar offline', onPressed: () async { final result = await Navigator.push<String>(context, MaterialPageRoute(builder: (_) => HarperCheckScreen(initialText: contentController.text))); if (!mounted) return;
+            if (result != null) {
+              undoText = contentController.text;
+              contentController.text = result;
+              await _save();
+            } }, icon: const Icon(Icons.spellcheck)), if (undoText != null) IconButton(onPressed: () { contentController.text = undoText!; undoText = null; setState(() {}); }, icon: const Icon(Icons.undo)), IconButton(onPressed: () async { await _save(); if (mounted) Navigator.pop(context); }, icon: const Icon(Icons.check))]),
         body: Column(children: [
           Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 4), child: TextField(controller: titleController, style: Theme.of(context).textTheme.titleLarge, decoration: const InputDecoration(hintText: 'Entry title', border: InputBorder.none))),
           Expanded(child: TextField(controller: contentController, expands: true, maxLines: null, textAlignVertical: TextAlignVertical.top, keyboardType: TextInputType.multiline, decoration: const InputDecoration(hintText: 'Begin your English writing...', border: InputBorder.none, contentPadding: EdgeInsets.all(16)))),
@@ -239,7 +248,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final result = await FilePicker.platform.pickFiles(type: FileType.custom, allowedExtensions: ['json']);
     if (result == null || result.files.single.path == null) return;
     final decoded = jsonDecode(await File(result.files.single.path!).readAsString()) as List<dynamic>;
-    for (final item in decoded.whereType<Map<String, dynamic>>()) await LocalDatabase.instance.saveEntry(DiaryEntry.fromMap(item));
+    for (final item in decoded.whereType<Map<String, dynamic>>()) {
+      await LocalDatabase.instance.saveEntry(DiaryEntry.fromMap(item));
+    }
     if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Entries imported')));
   }
 
